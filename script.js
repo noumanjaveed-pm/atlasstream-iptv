@@ -1,12 +1,12 @@
 const CONFIG={brand:"AtlasStream",whatsappNumber:"13433085940",email:"noumanjan5257@gmail.com"};
-document.getElementById("year").textContent=new Date().getFullYear();
+const yearEl=document.getElementById("year");if(yearEl)yearEl.textContent=new Date().getFullYear();
 const header=document.querySelector(".site-header");
-addEventListener("scroll",()=>{header.classList.toggle("solid",scrollY>40);document.getElementById("toTop").classList.toggle("show",scrollY>600)},{passive:true});
-document.getElementById("toTop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+const toTopBtn=document.getElementById("toTop");addEventListener("scroll",()=>{if(header)header.classList.toggle("solid",scrollY>40);if(toTopBtn)toTopBtn.classList.toggle("show",scrollY>600)},{passive:true});
+if(toTopBtn)toTopBtn.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
 const menuBtn=document.getElementById("menuBtn"),navLinks=document.getElementById("navLinks");
-menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuBtn.setAttribute("aria-expanded",open)});
+if(menuBtn&&navLinks)menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuBtn.setAttribute("aria-expanded",open)});
 document.querySelectorAll(".faq button").forEach(btn=>btn.addEventListener("click",()=>{const item=btn.closest(".faq");const open=item.classList.toggle("open");btn.setAttribute("aria-expanded",open)}));
-document.querySelectorAll(".row-btn").forEach(btn=>btn.addEventListener("click",()=>{const row=btn.closest(".row-sec").querySelector(".row");row.scrollBy({left:520*Number(btn.dataset.scroll),behavior:"smooth"})}));
+document.querySelectorAll(".row-btn").forEach(btn=>btn.addEventListener("click",()=>{const sec=btn.closest(".row-sec");const row=sec&&sec.querySelector(".row");if(row)row.scrollBy({left:520*Number(btn.dataset.scroll),behavior:"smooth"})}));
 document.querySelectorAll(".device-tab").forEach(tab=>tab.addEventListener("click",()=>{
   document.querySelectorAll(".device-tab").forEach(t=>t.classList.remove("active"));tab.classList.add("active");
   const copy=document.getElementById("deviceCopy");if(copy){copy.querySelector("h3").textContent=tab.dataset.title;copy.querySelector("p").textContent=tab.dataset.copy;}

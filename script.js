@@ -56,28 +56,24 @@ if(rotator){
   setInterval(()=>{const live=[...rotator.querySelectorAll(".event-slide")];if(live.length>1)show(current+1);},5000);
 }
 
-/* ---- Auto-scrolling rows (smooth loop, pause on hover) ---- */
-const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(!reduceMotion){
-  document.querySelectorAll(".row").forEach(row=>{
-    if(row.children.length<2)return;
-    row.insertAdjacentHTML("beforeend",row.innerHTML);
-    [...row.children].slice(row.children.length/2).forEach(c=>{c.setAttribute("aria-hidden","true");c.removeAttribute("id");c.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));});
-    let paused=true;setTimeout(()=>{paused=false;},3000);
-    row.addEventListener("mouseenter",()=>paused=true);
-    row.addEventListener("mouseleave",()=>paused=false);
-    row.addEventListener("focusin",()=>paused=true);
-    row.addEventListener("focusout",()=>paused=false);
-    row.addEventListener("pointerdown",()=>{paused=true;setTimeout(()=>paused=false,3000);});
-    (function loop(){
-      if(!paused&&!row.dataset.manual&&!document.hidden){
-        row.scrollLeft+=0.9;
-        if(row.scrollLeft>=row.scrollWidth/2)row.scrollLeft-=row.scrollWidth/2;
-      }
-      requestAnimationFrame(loop);
-    })();
-  });
-}
+/* ---- Auto-scrolling rows: glide one card every 2.6s, pause on hover/drag/arrows ---- */
+document.querySelectorAll(".row").forEach(row=>{
+  if(row.children.length<2)return;
+  row.insertAdjacentHTML("beforeend",row.innerHTML);
+  [...row.children].slice(row.children.length/2).forEach(c=>{c.setAttribute("aria-hidden","true");c.removeAttribute("id");c.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));});
+  let paused=true;setTimeout(()=>{paused=false;},3000);
+  row.addEventListener("mouseenter",()=>paused=true);
+  row.addEventListener("mouseleave",()=>paused=false);
+  row.addEventListener("focusin",()=>paused=true);
+  row.addEventListener("focusout",()=>paused=false);
+  row.addEventListener("pointerdown",()=>{paused=true;clearTimeout(row._rt);row._rt=setTimeout(()=>paused=false,4000);});
+  setInterval(()=>{
+    if(paused||row.dataset.manual||document.hidden)return;
+    const half=row.scrollWidth/2;
+    if(row.scrollLeft>=half-4){row.scrollTo({left:0,behavior:"auto"});}
+    else{row.scrollBy({left:334,behavior:"smooth"});}
+  },2600);
+});
 
 /* ---- Scroll fade-in ---- */
 const revealObserver=new IntersectionObserver(entries=>{

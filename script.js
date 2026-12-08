@@ -71,7 +71,7 @@ if(!reduceMotion){
     row.addEventListener("pointerdown",()=>{paused=true;setTimeout(()=>paused=false,3000);});
     (function loop(){
       if(!paused&&!document.hidden){
-        row.scrollLeft+=0.6;
+        row.scrollLeft+=0.9;
         if(row.scrollLeft>=row.scrollWidth/2)row.scrollLeft-=row.scrollWidth/2;
       }
       requestAnimationFrame(loop);

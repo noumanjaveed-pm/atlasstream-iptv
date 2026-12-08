@@ -61,7 +61,7 @@ h3{font-size:1.12rem}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
 .reveal.visible{opacity:1;transform:none}
 /* events banner */
-.events-banner{padding:34px 0 10px}
+.events-banner{padding:118px 0 10px}
 .events-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .events-head h2{margin:0}
 .event-rotator{position:relative;margin-top:18px;border:1px solid rgba(229,9,20,.45);border-radius:16px;overflow:hidden;background:radial-gradient(600px 220px at 50% 0%,rgba(229,9,20,.28),transparent),#1f1f1f}
@@ -73,6 +73,7 @@ h3{font-size:1.12rem}
 .event-countdown{margin:14px 0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .countdown{font-weight:800;font-size:1.05rem}
 .live-badge{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.06em;padding:5px 10px;border-radius:999px;animation:live-blink 1.2s ease-in-out infinite}
+.live-badge[hidden]{display:none}
 @keyframes live-blink{0%,100%{opacity:1}50%{opacity:.55}}
 .events-note{color:var(--muted);font-size:.86rem;margin-top:12px}
 /* rows */

@@ -6,7 +6,7 @@ if(toTopBtn)toTopBtn.addEventListener("click",()=>scrollTo({top:0,behavior:"smoo
 const menuBtn=document.getElementById("menuBtn"),navLinks=document.getElementById("navLinks");
 if(menuBtn&&navLinks)menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuBtn.setAttribute("aria-expanded",open)});
 document.querySelectorAll(".faq button").forEach(btn=>btn.addEventListener("click",()=>{const item=btn.closest(".faq");const open=item.classList.toggle("open");btn.setAttribute("aria-expanded",open)}));
-document.querySelectorAll(".row-btn").forEach(btn=>btn.addEventListener("click",()=>{const sec=btn.closest(".row-sec");const row=sec&&sec.querySelector(".row");if(row)row.scrollBy({left:520*Number(btn.dataset.scroll),behavior:"smooth"})}));
+document.querySelectorAll(".row-btn").forEach(btn=>btn.addEventListener("click",()=>{const sec=btn.closest(".row-sec");const row=sec&&sec.querySelector(".row");if(!row)return;row.dataset.manual="1";row.scrollBy({left:520*Number(btn.dataset.scroll),behavior:"smooth"});clearTimeout(row._manualT);row._manualT=setTimeout(()=>{delete row.dataset.manual;},2500);}));
 document.querySelectorAll(".device-tab").forEach(tab=>tab.addEventListener("click",()=>{
   document.querySelectorAll(".device-tab").forEach(t=>t.classList.remove("active"));tab.classList.add("active");
   const copy=document.getElementById("deviceCopy");if(copy){copy.querySelector("h3").textContent=tab.dataset.title;copy.querySelector("p").textContent=tab.dataset.copy;}
@@ -70,7 +70,7 @@ if(!reduceMotion){
     row.addEventListener("focusout",()=>paused=false);
     row.addEventListener("pointerdown",()=>{paused=true;setTimeout(()=>paused=false,3000);});
     (function loop(){
-      if(!paused&&!document.hidden){
+      if(!paused&&!row.dataset.manual&&!document.hidden){
         row.scrollLeft+=0.9;
         if(row.scrollLeft>=row.scrollWidth/2)row.scrollLeft-=row.scrollWidth/2;
       }

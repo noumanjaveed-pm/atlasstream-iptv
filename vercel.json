@@ -25,7 +25,7 @@
       ]
     },
     {
-      "source": "/(styles.css|script.js)",
+      "source": "/(styles.*.css|script.*.js)",
       "headers": [
         {
           "key": "Cache-Control",

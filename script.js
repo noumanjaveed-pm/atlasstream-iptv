@@ -62,7 +62,7 @@ if(!reduceMotion){
   document.querySelectorAll(".row").forEach(row=>{
     if(row.children.length<2)return;
     row.insertAdjacentHTML("beforeend",row.innerHTML);
-    [...row.children].slice(row.children.length/2).forEach(c=>c.setAttribute("aria-hidden","true"));
+    [...row.children].slice(row.children.length/2).forEach(c=>{c.setAttribute("aria-hidden","true");c.removeAttribute("id");c.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));});
     let paused=true;setTimeout(()=>{paused=false;},3000);
     row.addEventListener("mouseenter",()=>paused=true);
     row.addEventListener("mouseleave",()=>paused=false);

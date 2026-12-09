@@ -110,7 +110,7 @@ function openTrailer(id,title,tag){
   closeTrailer();
   modalEl=document.createElement("div");
   modalEl.className="trailer-modal open";modalEl.setAttribute("role","dialog");modalEl.setAttribute("aria-label",(title||"Trailer")+" trailer");
-  modalEl.innerHTML='<div class="modal-box"><button class="modal-close" type="button" aria-label="Close">✕</button><div class="modal-video"></div><div class="modal-info"><h3>'+esc(title||"Trailer")+'</h3>'+(tag?'<p class="modal-tag">'+esc(tag)+'</p>':'')+'<div class="modal-actions"><a class="btn btn-red" href="https://atlasstream.vercel.app/#pricing">Buy subscription</a><a class="btn btn-whatsapp" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20I%20want%20to%20watch%20'+encodeURIComponent(title||"")+'.">WhatsApp us</a></div></div></div>';
+  modalEl.innerHTML='<div class="modal-box"><button class="modal-close" type="button" aria-label="Close">✕</button><div class="modal-video"></div><div class="modal-info"><h3>'+esc(title||"Trailer")+'</h3>'+(tag?'<p class="modal-tag">'+esc(tag)+'</p>':'')+'<div class="modal-actions"><a class="btn btn-red" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20I%20want%20to%20buy%20a%20subscription." target="_blank" rel="noopener">Buy subscription</a><a class="btn btn-whatsapp" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20I%20want%20to%20watch%20'+encodeURIComponent(title||"")+'.">WhatsApp us</a></div></div></div>';
   modalEl.querySelector(".modal-video").appendChild(ytFrame(id,"autoplay=1&rel=0"));
   modalEl.addEventListener("click",e=>{if(e.target===modalEl||e.target.closest(".modal-close"))closeTrailer();});
   document.body.appendChild(modalEl);document.body.style.overflow="hidden";
@@ -170,7 +170,7 @@ document.querySelectorAll("article.card").forEach(card=>{
    +'<p class="title-credits"><strong>Director:</strong> '+esc(t.dir)+'<br><strong>Starring:</strong> '+esc(t.cast)+'</p>'
    +'<div class="hero-actions">'
    +(t.tr?'<button class="btn btn-red" type="button" id="titlePlayBtn">Watch trailer</button>':'')
-   +'<a class="btn btn-gold" href="https://atlasstream.vercel.app/#pricing">Buy subscription</a>'
+   +'<a class="btn btn-gold" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20I%20want%20to%20buy%20a%20subscription." target="_blank" rel="noopener">Buy subscription</a>'
    +'<a class="btn btn-whatsapp" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20I%20want%20to%20watch%20'+encodeURIComponent(t.title)+'.">WhatsApp us</a>'
    +'</div>'
    +'<p class="quality-note">Included with every AtlasStream plan — live TV, movies, series and sports in HD, 4K &amp; 8K where available.</p>'

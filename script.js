@@ -80,3 +80,13 @@ const revealObserver=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");revealObserver.unobserve(e.target);}});
 },{threshold:.12});
 document.querySelectorAll("main section:not(.hero):not(.events-banner)").forEach(s=>{s.classList.add("reveal");revealObserver.observe(s);});
+
+/* ---- Trailers: click a poster to load the official YouTube trailer ---- */
+document.querySelectorAll(".trailer-play").forEach(btn=>btn.addEventListener("click",()=>{
+  const card=btn.closest(".trailer-card");if(!card||card.querySelector("iframe"))return;
+  const id=btn.dataset.video,title=btn.getAttribute("aria-label")||"Movie trailer";
+  const f=document.createElement("iframe");
+  f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+  f.title=title;f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";f.allowFullscreen=true;
+  card.replaceChildren(f);
+}));

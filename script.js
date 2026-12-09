@@ -6,7 +6,8 @@ if(toTopBtn)toTopBtn.addEventListener("click",()=>scrollTo({top:0,behavior:"smoo
 const menuBtn=document.getElementById("menuBtn"),navLinks=document.getElementById("navLinks");
 if(menuBtn&&navLinks)menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuBtn.setAttribute("aria-expanded",open)});
 document.querySelectorAll(".faq button").forEach(btn=>btn.addEventListener("click",()=>{const item=btn.closest(".faq");const open=item.classList.toggle("open");btn.setAttribute("aria-expanded",open)}));
-document.querySelectorAll(".row-btn").forEach(btn=>btn.addEventListener("click",()=>{const sec=btn.closest(".row-sec");const row=sec&&sec.querySelector(".row");if(!row)return;row.dataset.manual="1";row.scrollBy({left:520*Number(btn.dataset.scroll),behavior:"smooth"});clearTimeout(row._manualT);row._manualT=setTimeout(()=>{delete row.dataset.manual;},2500);}));
+function initRowBtn(btn){btn.addEventListener("click",()=>{const sec=btn.closest(".row-sec");const row=sec&&sec.querySelector(".row");if(!row)return;row.dataset.manual="1";row.scrollBy({left:520*Number(btn.dataset.scroll),behavior:"smooth"});clearTimeout(row._manualT);row._manualT=setTimeout(()=>{delete row.dataset.manual;},2500);});}
+document.querySelectorAll(".row-btn").forEach(initRowBtn);
 document.querySelectorAll(".device-tab").forEach(tab=>tab.addEventListener("click",()=>{
   document.querySelectorAll(".device-tab").forEach(t=>t.classList.remove("active"));tab.classList.add("active");
   const copy=document.getElementById("deviceCopy");if(copy){copy.querySelector("h3").textContent=tab.dataset.title;copy.querySelector("p").textContent=tab.dataset.copy;}
@@ -57,7 +58,7 @@ if(rotator){
 }
 
 /* ---- Auto-scrolling rows: glide one card every 2.6s, pause on hover/drag/arrows ---- */
-document.querySelectorAll(".row").forEach(row=>{
+function initAutoRow(row){
   if(row.children.length<2)return;
   row.insertAdjacentHTML("beforeend",row.innerHTML);
   [...row.children].slice(row.children.length/2).forEach(c=>{c.setAttribute("aria-hidden","true");c.removeAttribute("id");c.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));});
@@ -73,7 +74,8 @@ document.querySelectorAll(".row").forEach(row=>{
     if(row.scrollLeft>=half-4){row.scrollTo({left:0,behavior:"auto"});}
     else{row.scrollBy({left:334,behavior:"smooth"});}
   },2600);
-});
+}
+document.querySelectorAll(".row").forEach(initAutoRow);
 
 /* ---- Scroll fade-in ---- */
 const revealObserver=new IntersectionObserver(entries=>{
@@ -120,7 +122,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTrailer();});
 /* Card hover previews (desktop) + play buttons */
 const FINE_POINTER=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 const PLAY_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>';
-document.querySelectorAll("article.card").forEach(card=>{
+function initCardPreview(card){
   const key=(card.dataset.title||"").toLowerCase();
   const t=ATLAS_TITLES[key];if(!t||!t.tr)return;
   const link=card.querySelector(".card-link");
@@ -134,7 +136,8 @@ document.querySelectorAll("article.card").forEach(card=>{
   card.addEventListener("mouseenter",()=>{timer=setTimeout(()=>{if(!pv.querySelector("iframe"))pv.appendChild(ytFrame(t.tr,"autoplay=1&mute=1&loop=1&playlist="+t.tr+"&controls=0&rel=0&playsinline=1"));card.classList.add("previewing");},450);});
   card.addEventListener("mouseleave",()=>{clearTimeout(timer);card.classList.remove("previewing");pv.innerHTML="";});
   pv.addEventListener("click",()=>openTrailer(t.tr,t.title,t.tag));
-});
+}
+document.querySelectorAll("article.card").forEach(initCardPreview);
 /* ---- Title details page ---- */
 (function(){
   const root=document.getElementById("titleDetail");if(!root)return;
@@ -146,7 +149,7 @@ document.querySelectorAll("article.card").forEach(card=>{
   if(!slug){
     if(h1)h1.textContent="Browse all titles";
     document.title="Browse Movies & Series | AtlasStream";
-    const grid=all.slice().sort((a,b)=>a.title.localeCompare(b.title)).map(t=>'<article class="card"><a class="card-link" href="/title?t='+t.slug+'"><img src="'+esc(t.poster)+'" alt="'+esc(t.title)+' poster" loading="lazy"><div class="card-body"><span class="card-tag">'+esc(t.tag)+'</span><h3>'+esc(t.title)+'</h3></div></a></article>').join("");
+    const grid=Object.entries(ATLAS_TITLES).sort((a,b)=>a[1].title.localeCompare(b[1].title)).map(([k,t])=>'<article class="card" data-title="'+k+'"><a class="card-link" href="/title?t='+t.slug+'"><img src="'+esc(t.poster)+'" alt="'+esc(t.title)+' poster" loading="lazy"><div class="card-body"><span class="card-tag">'+esc(t.tag)+'</span><h3>'+esc(t.title)+'</h3></div></a></article>').join("");
     root.innerHTML='<div class="row" style="flex-wrap:wrap;overflow:visible">'+grid+'</div>';
     return;
   }
@@ -159,8 +162,8 @@ document.querySelectorAll("article.card").forEach(card=>{
   if(h1)h1.textContent=t.title;
   document.title=t.title+" | AtlasStream";
   const genre=(t.tag.split("·")[0]||"").trim();
-  const similar=all.filter(x=>x.slug!==t.slug&&x.tag.indexOf(genre)>-1).slice(0,8);
-  const simHtml=similar.length?'<section class="row-sec"><div class="row-head"><h2>More like this</h2></div><div class="row">'+similar.map(x=>'<article class="card"><a class="card-link" href="/title?t='+x.slug+'"><img src="'+esc(x.poster)+'" alt="'+esc(x.title)+' poster" loading="lazy"><div class="card-body"><span class="card-tag">'+esc(x.tag)+'</span><h3>'+esc(x.title)+'</h3></div></a></article>').join("")+'</div></section>':"";
+  const similar=Object.entries(ATLAS_TITLES).filter(([k,x])=>x.slug!==t.slug&&x.tag.indexOf(genre)>-1).slice(0,8);
+  const simHtml=similar.length?'<section class="row-sec"><div class="row-head"><h2>More like this</h2><div class="row-btns"><button type="button" class="row-btn" data-scroll="-1" aria-label="Scroll left">‹</button><button type="button" class="row-btn" data-scroll="1" aria-label="Scroll right">›</button></div></div><div class="row">'+similar.map(([k,x])=>'<article class="card" data-title="'+k+'"><a class="card-link" href="/title?t='+x.slug+'"><img src="'+esc(x.poster)+'" alt="'+esc(x.title)+' poster" loading="lazy"><div class="card-body"><span class="card-tag">'+esc(x.tag)+'</span><h3>'+esc(x.title)+'</h3></div></a></article>').join("")+'</div></section>':"";
   root.innerHTML=
    '<div class="title-hero">'
    +'<div class="title-poster"><img src="'+esc(t.poster)+'" alt="'+esc(t.title)+' poster"></div>'
@@ -177,6 +180,10 @@ document.querySelectorAll("article.card").forEach(card=>{
    +'</div></div>'
    +(t.tr?'<section class="title-trailer-sec"><div class="row-head"><h2>Watch the trailer</h2></div><div class="trailer-player" id="titlePlayer"><button class="trailer-play" id="titleTrailerBtn" type="button" aria-label="Play '+esc(t.title)+' trailer"><img src="'+esc(t.poster)+'" alt="'+esc(t.title)+' poster" loading="lazy"><span class="play-btn" aria-hidden="true">'+PLAY_SVG+'</span><span class="trailer-title">'+esc(t.title)+'</span></button></div></section>':'')
    +simHtml;
+  const simRow=root.querySelector(".row-sec .row");
+  if(simRow){initAutoRow(simRow);}
+  root.querySelectorAll("article.card").forEach(initCardPreview);
+  root.querySelectorAll(".row-btn").forEach(initRowBtn);
   const playTrailer=()=>{const p=document.getElementById("titlePlayer");if(p){p.innerHTML="";p.appendChild(ytFrame(t.tr,"autoplay=1&rel=0"));}};
   const b1=document.getElementById("titlePlayBtn");if(b1)b1.addEventListener("click",()=>{const p=document.getElementById("titlePlayer");if(p){p.scrollIntoView({behavior:"smooth",block:"center"});playTrailer();}else openTrailer(t.tr,t.title,t.tag);});
   const b2=document.getElementById("titleTrailerBtn");if(b2)b2.addEventListener("click",playTrailer);

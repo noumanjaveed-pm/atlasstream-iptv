@@ -19,6 +19,7 @@ h3{font-size:1.12rem}
 .btn-ghost{background:rgba(255,255,255,.12);border:1px solid var(--line);color:#fff}.btn-ghost:hover{background:rgba(255,255,255,.2)}
 .btn-whatsapp{background:#25d366;color:#fff}.btn-whatsapp:hover{background:#1fb857}
 .btn-gold{background:#f5c518;color:#141414}.btn-gold:hover{background:#ffd83d}
+.price-card .btn-whatsapp{background:var(--red);color:#fff}.price-card .btn-whatsapp:hover{background:#f6121d}
 .btn-small{padding:10px 16px;font-size:.9rem}
 /* header */
 .site-header{position:fixed;inset:0 0 auto;z-index:60;background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.55) 70%,transparent);transition:background .3s}
@@ -90,7 +91,7 @@ h3{font-size:1.12rem}
 .trailer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
 .trailer-card{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
 .trailer-card iframe{width:100%;height:100%;border:0;display:block}
-.trailer-play{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;color:#fff;font:inherit;text-align:left}
+.trailer-play{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;color:#fff;font:inherit;text-align:left}
 .trailer-play img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;transition:transform .3s}
 .trailer-play:hover img{transform:scale(1.05)}
 .play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:1.3rem;padding-left:4px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
@@ -149,7 +150,8 @@ h3{font-size:1.12rem}
 .tile{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:#1f1f1f}
 .tile:hover{border-color:var(--red)}
 .tile h3{margin-bottom:8px}.tile p{color:var(--muted)}
-.tile .icon{font-size:1.6rem;margin-bottom:12px}
+.tile .icon svg{width:30px;height:30px;display:block}
+.icon{font-size:1.6rem;margin-bottom:12px}
 .tile-img{width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:16px}
 .device-tile{padding:0;overflow:hidden}
 .device-tile img{width:100%;height:190px;object-fit:cover}
@@ -238,7 +240,7 @@ footer h3{color:#fff;margin-bottom:12px;font-size:1rem}footer ul{list-style:none
 .title-credits{color:var(--muted);margin-top:18px}
 .title-credits strong{color:#e5e5e5}
 .title-trailer-sec{padding:34px 0 0}
-.trailer-player{margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.trailer-player{position:relative;margin-top:16px;max-width:880px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
 .trailer-player iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
 @media(max-width:760px){.title-hero{grid-template-columns:1fr;gap:22px}.title-poster{max-width:260px}}
 

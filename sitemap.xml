@@ -20,4 +20,23 @@
   <url><loc>https://atlasstream.vercel.app/free-trial</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://atlasstream.vercel.app/faq</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://atlasstream.vercel.app/contact</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>https://atlasstream.vercel.app/title</loc><changefreq>weekly</changefreq><priority>0.7</priority></url></urlset>
+<url><loc>https://atlasstream.vercel.app/title</loc><changefreq>weekly</changefreq><priority>0.7</priority></url><url><loc>https://atlasstream.vercel.app/live-tv</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://atlasstream.vercel.app/4k-8k</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://atlasstream.vercel.app/tv-guide</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://atlasstream.vercel.app/multi-device</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://atlasstream.vercel.app/blog/christmas-offer-2026</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://atlasstream.vercel.app/blog/trending-movies-christmas-2026</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://atlasstream.vercel.app/blog/trending-series-winter-2026</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

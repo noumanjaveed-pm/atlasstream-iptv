@@ -79,6 +79,11 @@ h3{font-size:1.12rem}
 .live-badge{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.06em;padding:5px 10px;border-radius:999px;animation:live-blink 1.2s ease-in-out infinite}
 .live-badge[hidden]{display:none}
 @keyframes live-blink{0%,100%{opacity:1}50%{opacity:.55}}
+.event-slide .btn-whatsapp{background:var(--red)}
+.event-slide .btn-whatsapp:hover{background:#f6121d}
+.btn-buy{background:#f5c518;color:#141414}
+.btn-buy:hover{background:#ffd83d}
+.event-actions{display:flex;gap:12px;flex-wrap:wrap}
 .events-note{color:var(--muted);font-size:.86rem;margin-top:12px}
 /* rows */
 .row-sec{padding:26px 0}

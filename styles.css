@@ -66,7 +66,11 @@ h3{font-size:1.12rem}
 .events-head h2{margin:0}
 .event-rotator{position:relative;margin-top:18px;border:1px solid rgba(229,9,20,.45);border-radius:16px;overflow:hidden;background:radial-gradient(600px 220px at 50% 0%,rgba(229,9,20,.28),transparent),#1f1f1f}
 .event-slide{display:none;padding:26px 28px;animation:fadeUp .5s ease both}
-.event-slide.active{display:block}
+.event-slide.active{display:flex;gap:26px;align-items:center}
+.event-slide .event-text{flex:1;min-width:0}
+.event-slide .event-img{flex:0 0 320px}
+.event-slide .event-img img{display:block;width:320px;height:200px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.14)}
+@media(max-width:700px){.event-slide.active{flex-direction:column;align-items:stretch}.event-slide .event-img{flex:none}.event-slide .event-img img{width:100%;height:180px}}
 .event-comp{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ff8a90}
 .event-slide h3{font-size:clamp(1.3rem,2.6vw,1.8rem);margin:8px 0 6px}
 .event-meta{color:var(--muted)}

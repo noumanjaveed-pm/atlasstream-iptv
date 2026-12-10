@@ -21,40 +21,53 @@ function formMessage(form){const d=new FormData(form);return `Hi AtlasStream, I 
 document.querySelectorAll("form[data-whatsapp-form]").forEach(form=>form.addEventListener("submit",e=>{e.preventDefault();window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(formMessage(form))}`,"_blank","noopener")}));
 document.querySelectorAll("[data-email-form]").forEach(btn=>btn.addEventListener("click",()=>{const form=btn.closest("form");const subject=encodeURIComponent("AtlasStream IPTV enquiry");const body=encodeURIComponent(formMessage(form));location.href=`mailto:${CONFIG.email}?subject=${subject}&body=${body}`;}));
 
-/* ---- Upcoming matches & events banner ---- */
-const rotator=document.getElementById("eventRotator");
-if(rotator){
-  const slides=[...rotator.querySelectorAll(".event-slide")];
-  let current=0;
+/* ---- Upcoming matches & events banner: tap-to-expand list ---- */
+const expList=document.getElementById("expList");
+if(expList){
+  let items=[...expList.querySelectorAll(".exp-item")];
+  let openIdx=0, auto=true;
   function fmtCountdown(ms){
     if(ms<=0)return "Starting now";
     const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
-    return d>0?`Starts in ${d}d ${h}h ${m}m`:h>0?`Starts in ${h}h ${m}m`:`Starts in ${m}m`;
+    return "Starts in "+(d>0?d+"d ":"")+h+"h "+String(m).padStart(2,"0")+"m";
   }
   function tick(){
     const now=Date.now();
-    slides.forEach(sl=>{
-      const start=new Date(sl.dataset.start).getTime(),end=new Date(sl.dataset.end).getTime();
-      const cd=sl.querySelector("[data-countdown]"),live=sl.querySelector("[data-live]");
-      if(now>=start&&now<=end){if(cd)cd.textContent="Happening now";if(live)live.hidden=false;}
-      else if(now<start){if(cd)cd.textContent=fmtCountdown(start-now);if(live)live.hidden=true;}
-      else{if(cd)cd.textContent="Finished";if(live)live.hidden=true;}
+    items.forEach(it=>{
+      const cd=it.querySelector("[data-cd]");if(!cd)return;
+      const start=new Date(it.dataset.start).getTime(),end=new Date(it.dataset.end).getTime();
+      if(now>=start&&now<=end){cd.textContent="\u25cf LIVE NOW";cd.classList.add("live");}
+      else if(now<start){cd.textContent=fmtCountdown(start-now);cd.classList.remove("live");}
+      else{cd.textContent="Finished";}
+    });
+  }
+  function setOpen(i){
+    openIdx=i;
+    items.forEach((it,j)=>{
+      it.classList.toggle("open",j===i);
+      const bar=it.querySelector(".exp-bar");if(bar)bar.setAttribute("aria-expanded",j===i?"true":"false");
     });
   }
   function prune(){
     const now=Date.now();
-    slides.forEach(sl=>{if(new Date(sl.dataset.end).getTime()<now)sl.remove();});
-    return [...rotator.querySelectorAll(".event-slide")];
+    expList.querySelectorAll(".exp-item").forEach(it=>{if(new Date(it.dataset.end).getTime()<now)it.remove();});
+    items=[...expList.querySelectorAll(".exp-item")];
+    if(!items.length){
+      expList.innerHTML=`<div class="exp-item open"><div class="exp-detail" style="max-height:none"><div class="exp-detail-body"><span class="event-comp">AtlasStream</span><h3>More events coming soon</h3><p class="event-meta">New fixtures and premieres are added regularly. Message us on WhatsApp and we will keep you posted.</p><div class="event-actions"><a class="btn btn-whatsapp btn-small" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20keep%20me%20posted%20on%20upcoming%20events.">WhatsApp us</a></div></div></div></div>`;
+      items=[...expList.querySelectorAll(".exp-item")];
+      return;
+    }
+    if(openIdx>=items.length)openIdx=0;
+    setOpen(openIdx);
   }
-  function show(i){
-    const live=prune();
-    if(!live.length){rotator.innerHTML='<article class="event-slide active"><span class="event-comp">AtlasStream</span><h3>More events coming soon</h3><p class="event-meta">New fixtures and premieres are added regularly. Message us on WhatsApp and we will keep you posted.</p><p class="event-countdown"><a class="btn btn-whatsapp btn-small" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20keep%20me%20posted%20on%20upcoming%20events.">WhatsApp us</a></p></article>';return;}
-    live.forEach((sl,idx)=>sl.classList.toggle("active",idx===i%live.length));
-    current=i%live.length;
-  }
-  tick();show(0);
-  setInterval(tick,1000);
-  setInterval(()=>{const live=[...rotator.querySelectorAll(".event-slide")];if(live.length>1)show(current+1);},5000);
+  items.forEach(it=>{
+    const bar=it.querySelector(".exp-bar");
+    if(bar)bar.addEventListener("click",()=>{auto=false;setOpen(items.indexOf(it));});
+  });
+  prune();tick();
+  setInterval(tick,30000);
+  setInterval(()=>{if(auto&&items.length>1)setOpen((openIdx+1)%items.length);},7000);
+  setInterval(prune,60000);
 }
 
 /* ---- Auto-scrolling rows: glide one card every 2.6s, pause on hover/drag/arrows ---- */

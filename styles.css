@@ -69,38 +69,36 @@ h3{font-size:1.12rem}
 .events-banner{padding:118px 0 10px}
 .events-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .events-head h2{margin:0}
-.event-rotator{position:relative;margin-top:18px;border:1px solid rgba(6,182,212,.45);border-radius:16px;overflow:hidden;background:radial-gradient(600px 220px at 50% 0%,rgba(6,182,212,.28),transparent),#1f1f1f}
-.event-slide{display:none;padding:26px 28px;animation:eventSlideIn .55s cubic-bezier(.2,.8,.2,1) both}
-.event-slide.active{display:flex;gap:26px;align-items:center}
-.event-slide .event-text{flex:1;min-width:0}
-.event-slide .event-img{flex:0 0 320px}
-.event-slide .event-img img{display:block;width:320px;height:200px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.14)}
-@media(max-width:700px){.event-slide.active{flex-direction:column;align-items:stretch}.event-slide .event-img{flex:none}.event-slide .event-img img{width:100%;height:180px}}
 .event-comp{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ff8a90}
-.event-slide h3{font-size:clamp(1.3rem,2.6vw,1.8rem);margin:8px 0 6px}
 .event-meta{color:var(--muted)}
 .event-countdown{margin:14px 0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .countdown{font-weight:800;font-size:1.05rem}
 .live-badge{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.06em;padding:5px 10px;border-radius:999px;animation:live-blink 1.2s ease-in-out infinite}
 .live-badge[hidden]{display:none}
 @keyframes live-blink{0%,100%{opacity:1}50%{opacity:.55}}
-.event-slide .btn-whatsapp{background:var(--red)}
-.event-slide .btn-whatsapp:hover{background:#22d3ee}
 .btn-buy{background:#f5c518;color:#141414}
 .btn-buy:hover{background:#ffd83d}
 .event-actions{display:flex;gap:12px;flex-wrap:wrap}
-/* Scoreboard banner (Option 4) */
-@keyframes eventSlideIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.event-score{display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap}
-.score-box{background:#0A1014;border:1px solid var(--line);border-radius:8px;min-width:58px;padding:7px 6px;text-align:center}
-.score-box b{display:block;font-family:Oswald,sans-serif;font-size:1.5rem;line-height:1}
-.score-box span{font-size:.62rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-.score-box.pop b{animation:scorePop .4s ease}
-@keyframes scorePop{0%{transform:scale(1.25);color:#F5B81E}100%{transform:scale(1)}}
-.event-text .live-badge{margin:14px 0 18px}
-.event-ticker{border-top:1px solid rgba(6,182,212,.25);background:#0A1014;overflow:hidden;white-space:nowrap;padding:10px 0}
-.event-ticker span{display:inline-block;font-family:Oswald,sans-serif;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-left:24px;animation:tickerScroll 30s linear infinite}
-@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Tap-to-expand events list (Option 3) */
+.exp-list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.exp-item{border:1px solid rgba(6,182,212,.45);border-radius:14px;overflow:hidden;background:radial-gradient(600px 220px at 50% 0%,rgba(6,182,212,.14),transparent),#1f1f1f}
+.exp-item.open{border-color:rgba(6,182,212,.8)}
+.exp-bar{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.exp-thumb{width:64px;height:48px;border-radius:8px;object-fit:cover;flex:none}
+.exp-bar-text{flex:1;min-width:0}
+.exp-bar-text b{display:block;font-family:Oswald,sans-serif;font-size:1.02rem;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp-cd{color:#F5B81E;font-weight:700;font-size:.85rem}
+.exp-cd.live{color:#FF8A90}
+.exp-chev{color:#06B6D4;font-size:1.2rem;transition:transform .3s;flex:none}
+.exp-item.open .exp-chev{transform:rotate(180deg)}
+.exp-detail{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.exp-item.open .exp-detail{max-height:460px}
+.exp-photo img{width:100%;height:190px;object-fit:cover;display:block}
+.exp-detail-body{padding:14px 16px 16px}
+.exp-detail-body .event-meta{margin:6px 0 14px}
+.exp-detail-body .btn-whatsapp{background:var(--red)}
+.exp-detail-body .btn-whatsapp:hover{background:#22d3ee}
+@media(max-width:700px){.exp-photo img{height:170px}}
 
 .trailers-sec{padding:26px 0}
 .trailer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}

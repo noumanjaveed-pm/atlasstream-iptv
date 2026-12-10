@@ -255,7 +255,7 @@ footer h3{color:#fff;margin-bottom:12px;font-size:1rem}footer ul{list-style:none
 .buy-float{position:fixed;right:90px;bottom:20px;z-index:45;height:58px;padding:0 20px;border-radius:999px;display:flex;align-items:center;gap:8px;background:#f5c518;color:#141414;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 14px 34px rgba(245,197,24,.35);transition:.2s;white-space:nowrap}
 .buy-float:hover{transform:scale(1.04)}
 @media(max-width:560px){.buy-float{right:86px;height:52px;bottom:23px;padding:0 14px;font-size:.85rem}}
-.to-top{position:fixed;right:28px;bottom:90px;z-index:45;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#1f1f1f;color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:.25s}
+.to-top{position:fixed;right:28px;bottom:158px;z-index:45;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#1f1f1f;color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:.25s}
 .to-top.show{opacity:1;pointer-events:auto}
 @media(max-width:980px){
   .nav-links{position:absolute;top:68px;left:16px;right:16px;display:none;flex-direction:column;gap:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0b0b0b}
@@ -266,3 +266,63 @@ footer h3{color:#fff;margin-bottom:12px;font-size:1rem}footer ul{list-style:none
   section{padding:42px 0}.hero{padding-top:130px}.grid-3,.grid-4{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.top-num{font-size:5.4rem}.card{flex-basis:280px;height:420px}.cw-row .card{height:380px}.form-grid{grid-template-columns:1fr}.hero-actions .btn{flex:1}.hero-stats{grid-template-columns:repeat(2,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- Clean centred hero (atlasstreamlive-style, AtlasStream brand) ---- */
+.hero-clean .hero-inner{margin-inline:auto;text-align:center}
+.hero-clean .lead{margin-inline:auto}
+.hero-clean .hero-actions{justify-content:center}
+.live-now-pill{display:inline-flex;align-items:center;gap:8px;background:#e5484d;color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:live-dot-pulse 1.4s ease-in-out infinite}
+@keyframes live-dot-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+.hero-checklist{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;color:#d4d4d4;font-size:.95rem;font-weight:600;margin-top:26px}
+.hero-checklist span:before{content:"✓";color:var(--red);font-weight:900;margin-right:7px}
+
+/* ---- Slim content ticker ---- */
+.ticker-sec{padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ticker{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60px,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(90deg,transparent,#000 60px,#000 calc(100% - 60px),transparent)}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker-scroll 30s linear infinite;will-change:transform}
+.ticker-set{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-weight:700;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;color:#d4d4d4}
+.ticker-track .ticker-dot{color:var(--red)}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes ticker-scroll{to{transform:translateX(-50%)}}
+
+/* ---- Genre cards (plain, reuse .grid-3 + .tile) ---- */
+.genre-tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+
+/* ---- Pricing best value (subtle) ---- */
+.price-card.best-value{box-shadow:0 0 0 1px var(--red),0 18px 44px rgba(6,182,212,.3)}
+.price-card.best-value .btn-whatsapp{background:linear-gradient(135deg,#06B6D4,#0891B2);color:#fff}
+.best-value-tag{display:block;color:#22d3ee;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+
+/* ---- Poster rows: edge fade ---- */
+.row-sec .row{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+
+/* ---- Clean poster cards: artwork only at rest, title on hover ---- */
+.card-body{opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}
+.card:hover .card-body,.card:focus-within .card-body{opacity:1;transform:none}
+.card .quality-badge{opacity:0;transition:opacity .3s ease}
+.card:hover .quality-badge,.card:focus-within .quality-badge{opacity:1}
+@media(hover:none){.card-body{opacity:1;transform:none}.card .quality-badge{opacity:1}}
+
+/* ---- Chat helper bot (rule-based quick answers, no backend) ---- */
+.chatbot-btn{position:fixed;right:20px;bottom:90px;z-index:46;width:56px;height:56px;border-radius:50%;border:1px solid rgba(6,182,212,.6);background:#101C22;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:.2s}
+.chatbot-btn:hover{transform:scale(1.06);border-color:var(--red)}
+.chatbot-btn svg{width:28px;height:28px;display:block}
+.chatbot-btn .online-dot{position:absolute;top:1px;right:1px;width:13px;height:13px;border-radius:50%;background:#25d366;border:2px solid #101C22}
+.chatbot-panel{position:fixed;right:20px;bottom:158px;z-index:70;width:min(340px,calc(100vw - 40px));max-height:min(480px,calc(100vh - 190px));display:none;flex-direction:column;background:#101C22;border:1px solid rgba(6,182,212,.45);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.chatbot-panel.open{display:flex}
+.chatbot-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:#0D1820}
+.chatbot-head h3{margin:0;font-size:1rem}
+.chatbot-head p{margin:0;color:var(--muted);font-size:.8rem}
+.chatbot-close{margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:1rem;flex:0 0 auto}
+.chatbot-body{padding:14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.chatbot-msg{max-width:88%;padding:10px 13px;border-radius:12px;font-size:.92rem;line-height:1.5}
+.chatbot-msg.bot{background:rgba(255,255,255,.08);border:1px solid var(--line);align-self:flex-start}
+.chatbot-msg.user{background:var(--red);color:#fff;align-self:flex-end}
+.chatbot-msg.note{font-size:.8rem;color:var(--muted);background:none;border:0;padding:0}
+.chatbot-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.chatbot-chip{border:1px solid rgba(6,182,212,.55);background:rgba(6,182,212,.12);color:#fff;border-radius:999px;padding:8px 13px;font-size:.85rem;font-weight:700;cursor:pointer}
+.chatbot-chip:hover{background:rgba(6,182,212,.25)}
+.chatbot-foot{padding:12px 16px 14px;border-top:1px solid var(--line)}
+.chatbot-foot .btn{width:100%}
+@media(max-width:560px){.chatbot-btn{right:16px;bottom:86px;width:52px;height:52px}.chatbot-panel{right:12px;bottom:150px;width:calc(100vw - 24px)}}

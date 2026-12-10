@@ -188,3 +188,39 @@ document.querySelectorAll("article.card").forEach(initCardPreview);
   const b1=document.getElementById("titlePlayBtn");if(b1)b1.addEventListener("click",()=>{const p=document.getElementById("titlePlayer");if(p){p.scrollIntoView({behavior:"smooth",block:"center"});playTrailer();}else openTrailer(t.tr,t.title,t.tag);});
   const b2=document.getElementById("titleTrailerBtn");if(b2)b2.addEventListener("click",playTrailer);
 })();
+
+/* ---- Chat helper bot (rule-based quick answers, no backend, not a live agent) ---- */
+(function(){
+  if(!document.body||document.getElementById("chatbotBtn"))return;
+  var WA="https://wa.me/13433085940";
+  var ANSWERS={
+    trial:"Yes, try AtlasStream free for 24 hours, no card needed. Tap Request a 24-Hour Free Trial, or message us on WhatsApp and we will set it up.",
+    pricing:"Basic \u00a319 for 1 month. Standard \u00a349 for 6 months, our most popular. Premium \u00a369 for 1 year, with 2 months free. Ultimate \u00a389 for 1 year. Every plan has live TV, movies and series in HD, 4K and 8K where available.",
+    setup:"Pick a plan on WhatsApp and we send your login within minutes. Open it in your IPTV player on Firestick, Smart TV, phone or computer. Setup help is free on WhatsApp.",
+    devices:"Firestick, Samsung and LG Smart TVs, Android TV and boxes, phones, tablets, iPhone, iPad, Windows, Mac and MAG, with a suitable IPTV player.",
+    contact:"WhatsApp +1 343 308 5940 or email atlasstream74@gmail.com. Tell us your country and device."
+  };
+  var CHIPS=[["trial","Free trial"],["pricing","Pricing"],["setup","How to set up"],["devices","Which devices"],["contact","Contact us"]];
+  var ROBOT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1" fill="currentColor" stroke="none"/><circle cx="9.5" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16.5h5"/></svg>';
+  var btn=document.createElement("button");
+  btn.id="chatbotBtn";btn.className="chatbot-btn";btn.type="button";
+  btn.setAttribute("aria-label","Chat with the AtlasStream helper");btn.setAttribute("aria-expanded","false");
+  btn.innerHTML=ROBOT+'<span class="online-dot" aria-hidden="true"></span>';
+  var panel=document.createElement("div");
+  panel.id="chatbotPanel";panel.className="chatbot-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","AtlasStream helper chat");
+  panel.innerHTML='<div class="chatbot-head"><div><h3>AtlasStream helper</h3><p>Quick answers, not a live agent</p></div><button class="chatbot-close" type="button" aria-label="Close chat">\u2715</button></div>'
+    +'<div class="chatbot-body" id="chatbotBody"></div>'
+    +'<div class="chatbot-chips"></div>'
+    +'<div class="chatbot-foot"><a class="btn btn-whatsapp" href="'+WA+'?text=Hi%20AtlasStream%2C%20I%20have%20a%20question." target="_blank" rel="noopener">Chat on WhatsApp</a></div>';
+  document.body.appendChild(btn);document.body.appendChild(panel);
+  var body=panel.querySelector("#chatbotBody");
+  function addMsg(text,who){var d=document.createElement("div");d.className="chatbot-msg "+who;d.textContent=text;body.appendChild(d);body.scrollTop=body.scrollHeight;}
+  addMsg("Hi, I am the AtlasStream quick helper. Tap a question below for a quick answer.","bot");
+  addMsg("I am not a live agent. For a real person, use the WhatsApp button below.","note");
+  var chips=panel.querySelector(".chatbot-chips");
+  CHIPS.forEach(function(c){var b=document.createElement("button");b.className="chatbot-chip";b.type="button";b.textContent=c[1];b.addEventListener("click",function(){addMsg(c[1],"user");addMsg(ANSWERS[c[0]],"bot");});chips.appendChild(b);});
+  function toggle(open){panel.classList.toggle("open",open);btn.setAttribute("aria-expanded",open);}
+  btn.addEventListener("click",function(){toggle(!panel.classList.contains("open"));});
+  panel.querySelector(".chatbot-close").addEventListener("click",function(){toggle(false);});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")toggle(false);});
+})();

@@ -58,18 +58,22 @@ if(rotator){
 }
 
 /* ---- Auto-scrolling rows: glide one card every 2.6s, pause on hover/drag/arrows ---- */
-function initAutoRow(row){
+const rowViewObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{e.target._inView=e.isIntersecting;});
+},{rootMargin:"100px"});
+function initAutoRow(row,idx){
   if(row.children.length<2)return;
   row.insertAdjacentHTML("beforeend",row.innerHTML);
   [...row.children].slice(row.children.length/2).forEach(c=>{c.setAttribute("aria-hidden","true");c.removeAttribute("id");c.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));});
-  let paused=true;setTimeout(()=>{paused=false;},3000);
+  row._inView=false;rowViewObserver.observe(row);
+  let paused=true;setTimeout(()=>{paused=false;},3000+idx*350);
   row.addEventListener("mouseenter",()=>paused=true);
   row.addEventListener("mouseleave",()=>paused=false);
   row.addEventListener("focusin",()=>paused=true);
   row.addEventListener("focusout",()=>paused=false);
   row.addEventListener("pointerdown",()=>{paused=true;clearTimeout(row._rt);row._rt=setTimeout(()=>paused=false,4000);});
   setInterval(()=>{
-    if(paused||row.dataset.manual||document.hidden)return;
+    if(paused||row.dataset.manual||document.hidden||!row._inView)return;
     const half=row.scrollWidth/2;
     if(row.scrollLeft>=half-4){row.scrollTo({left:0,behavior:"auto"});}
     else{row.scrollBy({left:334,behavior:"smooth"});}

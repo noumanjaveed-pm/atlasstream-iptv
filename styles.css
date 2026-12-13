@@ -107,14 +107,14 @@ h3{font-size:1.12rem}
 @media(max-width:560px){.trailer-grid{grid-template-columns:1fr}}
 .events-note{color:var(--muted);font-size:.86rem;margin-top:12px}
 /* rows */
-.row-sec{padding:26px 0}
+.row-sec{padding:26px 0;content-visibility:auto;contain-intrinsic-size:600px}
 .row-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .row-head h2{margin:0}
 .row-btns{display:flex;gap:8px}
 .row-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:1.2rem}
 .row-btn:hover{background:var(--red);border-color:var(--red)}
-.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:18px 20px 8px;scrollbar-width:none;-ms-overflow-style:none}.row::-webkit-scrollbar{display:none}
-.card{position:relative;flex:0 0 320px;height:470px;border-radius:var(--radius);overflow:hidden;display:block;scroll-snap-align:start;transition:transform .25s,border-color .25s,box-shadow .25s;border:1px solid rgba(255,255,255,.08);background:#1f1f1f}
+.row{display:flex;gap:14px;overflow-x:auto;padding:18px 20px 8px;scrollbar-width:none;-ms-overflow-style:none}.row::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 320px;height:470px;border-radius:var(--radius);overflow:hidden;display:block;transition:transform .25s,border-color .25s,box-shadow .25s;border:1px solid rgba(255,255,255,.08);background:#1f1f1f}
 .card-link{display:block;height:100%;color:inherit;text-decoration:none;transition:opacity .3s}
 .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
 .card:hover{transform:translateY(-4px) scale(1.02);border-color:rgba(255,255,255,.28);box-shadow:0 18px 40px rgba(0,0,0,.55)}
@@ -295,7 +295,7 @@ footer h3{color:#fff;margin-bottom:12px;font-size:1rem}footer ul{list-style:none
 .best-value-tag{display:block;color:#22d3ee;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
 
 /* ---- Poster rows: edge fade ---- */
-.row-sec .row{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+
 
 /* ---- Clean poster cards: artwork only at rest, title on hover ---- */
 .card-body{opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}

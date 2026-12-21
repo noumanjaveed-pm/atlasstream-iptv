@@ -1,0 +1,17 @@
+# AtlasStream IPTV
+
+> AtlasStream is an IPTV subscription service for the UK, Ireland, and New Zealand, with live TV, movies, series, and sports channels, plans from £19, and a free trial. Contact via WhatsApp +1 343 308 5940 or atlasstream74@gmail.com.
+
+## Pages
+- [Home](https://atlasstream.vercel.app/)
+- [Pricing](https://atlasstream.vercel.app/pricing)
+- [Free Trial](https://atlasstream.vercel.app/free-trial)
+- [Live TV](https://atlasstream.vercel.app/live-tv)
+- [Movies](https://atlasstream.vercel.app/movies)
+- [Series](https://atlasstream.vercel.app/series)
+- [Sports](https://atlasstream.vercel.app/sports)
+- [Devices](https://atlasstream.vercel.app/devices)
+- [IPTV UK](https://atlasstream.vercel.app/iptv-uk)
+- [IPTV Ireland](https://atlasstream.vercel.app/iptv-ireland)
+- [IPTV New Zealand](https://atlasstream.vercel.app/iptv-new-zealand)
+- [Blog](https://atlasstream.vercel.app/blog)

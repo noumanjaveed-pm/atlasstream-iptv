@@ -335,3 +335,62 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 main:focus{outline:none}
 .guide-hero img{aspect-ratio:3/2}
 @media (prefers-reduced-motion:reduce){.skip-link{transition:none}}
+
+/* ---- P0 design fixes 2026-12-30: mobile header, floats, contrast, hero order, nav, targets ---- */
+/* CTA contrast: white on #0e7490 = 5.36:1, white on #15803d = 5.02:1 (WCAG AA) */
+.btn-red,.price-card .btn-whatsapp,.event-slide .btn-whatsapp{background:#0e7490;color:#fff}
+.btn-red:hover,.price-card .btn-whatsapp:hover,.event-slide .btn-whatsapp:hover{background:#155e75;color:#fff}
+.price-card.best-value .btn-whatsapp{background:linear-gradient(135deg,#0e7490,#155e75);color:#fff}
+.btn-whatsapp{background:#15803d;color:#fff}
+.btn-whatsapp:hover{background:#166534;color:#fff}
+.live-badge,.live-now-pill{background:#b91c1c;color:#fff}
+.popular-badge{background:#0e7490;color:#fff}
+.play-btn{background:#0e7490}
+.chatbot-msg.user{background:#0e7490;color:#fff}
+.domain-badge{display:none}
+/* Desktop nav: one line, no wrap */
+.nav{gap:18px}
+.nav-links{gap:16px;font-size:.9rem}
+.nav-links a{white-space:nowrap}
+.logo-word{white-space:nowrap}
+@media(max-width:1280px){.nav-actions .btn-ghost{display:none}.nav-links{gap:13px;font-size:.86rem}}
+/* Hero first, events after */
+.hero{padding:150px 0 70px}
+.events-banner{padding:44px 0 10px}
+/* Body size floor + tap targets */
+body{font-size:16px}
+.prose p,.prose li{font-size:1.0625rem;line-height:1.65}
+.tile p,.card-body p{font-size:.95rem}
+.disclaimer{font-size:.9rem}
+.events-note,.trailers-note{font-size:.92rem}
+.btn,.btn-small{min-height:44px}
+.btn-small{padding:11px 18px}
+.row-btn{width:44px;height:44px;flex:0 0 auto}
+.chip{min-height:44px}
+.city-list span{padding:10px 14px}
+.faq button{min-height:48px}
+footer ul a{display:inline-block;padding:7px 0}
+.chatbot-chip{min-height:44px}
+.chatbot-close{width:44px;height:44px}
+.modal-close{width:44px;height:44px}
+.to-top{width:44px;height:44px}
+/* Mobile: header fits 390/360, floats = WhatsApp + Buy only */
+@media(max-width:680px){
+  .wrap{width:calc(100% - 24px)}
+  .nav{gap:10px}
+  .logo{gap:7px;font-size:1.08rem;min-width:0}
+  .logo-svg{width:36px;height:36px}
+  .trial-long{display:none}
+  .nav-actions{gap:8px;margin-left:auto;align-items:center}
+  .nav-actions .btn{padding:10px 12px;font-size:.82rem;min-height:44px}
+  .menu-btn{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px}
+  .nav-links a{padding:14px 12px;min-height:48px;display:flex;align-items:center}
+  .hero{padding:112px 0 48px}
+  .events-banner{padding:36px 0 8px}
+  .fb-float,.chatbot-btn,.chatbot-panel,.to-top{display:none!important}
+  .wa-float{right:16px;bottom:16px;width:52px;height:52px}
+  .buy-float{right:76px;bottom:16px;height:52px;padding:0 14px;font-size:.85rem}
+  body{padding-bottom:84px}
+}
+@media(max-width:980px){.nav-links{max-height:calc(100dvh - 84px);overflow-y:auto}.nav-links a{line-height:1.25}}
+@media(max-width:680px){.pricing-grid{margin-top:18px}}

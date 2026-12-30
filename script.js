@@ -1,4 +1,4 @@
-const CONFIG={brand:"AtlasStream",whatsappNumber:"13433085940",email:"noumanjan5257@gmail.com"};
+const CONFIG={brand:"AtlasStream",whatsappNumber:"923427308233",email:"noumanjan5257@gmail.com"};
 const yearEl=document.getElementById("year");if(yearEl)yearEl.textContent=new Date().getFullYear();
 const header=document.querySelector(".site-header");
 const toTopBtn=document.getElementById("toTop");addEventListener("scroll",()=>{if(header)header.classList.toggle("solid",scrollY>40);if(toTopBtn)toTopBtn.classList.toggle("show",scrollY>600)},{passive:true});
@@ -48,7 +48,7 @@ if(rotator){
   }
   function show(i){
     const live=prune();
-    if(!live.length){rotator.innerHTML='<article class="event-slide active"><span class="event-comp">AtlasStream</span><h3>More events coming soon</h3><p class="event-meta">New fixtures and premieres are added regularly. Message us on WhatsApp and we will keep you posted.</p><p class="event-countdown"><a class="btn btn-whatsapp btn-small" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20keep%20me%20posted%20on%20upcoming%20events.">WhatsApp us</a></p></article>';return;}
+    if(!live.length){rotator.innerHTML='<article class="event-slide active"><span class="event-comp">AtlasStream</span><h3>More events coming soon</h3><p class="event-meta">New fixtures and premieres are added regularly. Message us on WhatsApp and we will keep you posted.</p><p class="event-countdown"><a class="btn btn-whatsapp btn-small" href="https://wa.me/923427308233?text=Hi%20AtlasStream%2C%20keep%20me%20posted%20on%20upcoming%20events.">WhatsApp us</a></p></article>';return;}
     live.forEach((sl,idx)=>sl.classList.toggle("active",idx===i%live.length));
     current=i%live.length;
   }
@@ -116,7 +116,7 @@ function openTrailer(id,title,tag){
   closeTrailer();
   modalEl=document.createElement("div");
   modalEl.className="trailer-modal open";modalEl.setAttribute("role","dialog");modalEl.setAttribute("aria-label",(title||"Trailer")+" trailer");
-  modalEl.innerHTML='<div class="modal-box"><button class="modal-close" type="button" aria-label="Close">✕</button><div class="modal-video"></div><div class="modal-info"><h3>'+esc(title||"Trailer")+'</h3>'+(tag?'<p class="modal-tag">'+esc(tag)+'</p>':'')+'<div class="modal-actions"><a class="btn btn-red" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20I%20want%20to%20buy%20a%20subscription." target="_blank" rel="noopener">Buy subscription</a><a class="btn btn-whatsapp" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20I%20want%20to%20watch%20'+encodeURIComponent(title||"")+'.">WhatsApp us</a></div></div></div>';
+  modalEl.innerHTML='<div class="modal-box"><button class="modal-close" type="button" aria-label="Close">✕</button><div class="modal-video"></div><div class="modal-info"><h3>'+esc(title||"Trailer")+'</h3>'+(tag?'<p class="modal-tag">'+esc(tag)+'</p>':'')+'<div class="modal-actions"><a class="btn btn-red" href="https://wa.me/923427308233?text=Hi%20AtlasStream%2C%20I%20want%20to%20buy%20a%20subscription." target="_blank" rel="noopener">Buy subscription</a><a class="btn btn-whatsapp" href="https://wa.me/923427308233?text=Hi%20AtlasStream%2C%20I%20want%20to%20watch%20'+encodeURIComponent(title||"")+'.">WhatsApp us</a></div></div></div>';
   modalEl.querySelector(".modal-video").appendChild(ytFrame(id,"autoplay=1&rel=0"));
   modalEl.addEventListener("click",e=>{if(e.target===modalEl||e.target.closest(".modal-close"))closeTrailer();});
   document.body.appendChild(modalEl);document.body.style.overflow="hidden";
@@ -177,8 +177,8 @@ document.querySelectorAll("article.card").forEach(initCardPreview);
    +'<p class="title-credits"><strong>Director:</strong> '+esc(t.dir)+'<br><strong>Starring:</strong> '+esc(t.cast)+'</p>'
    +'<div class="hero-actions">'
    +(t.tr?'<button class="btn btn-red" type="button" id="titlePlayBtn">Watch trailer</button>':'')
-   +'<a class="btn btn-gold" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20I%20want%20to%20buy%20a%20subscription." target="_blank" rel="noopener">Buy subscription</a>'
-   +'<a class="btn btn-whatsapp" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20I%20want%20to%20watch%20'+encodeURIComponent(t.title)+'.">WhatsApp us</a>'
+   +'<a class="btn btn-gold" href="https://wa.me/923427308233?text=Hi%20AtlasStream%2C%20I%20want%20to%20buy%20a%20subscription." target="_blank" rel="noopener">Buy subscription</a>'
+   +'<a class="btn btn-whatsapp" href="https://wa.me/923427308233?text=Hi%20AtlasStream%2C%20I%20want%20to%20watch%20'+encodeURIComponent(t.title)+'.">WhatsApp us</a>'
    +'</div>'
    +'<p class="quality-note">Included with every AtlasStream plan — live TV, movies, series and sports in HD, 4K &amp; 8K where available.</p>'
    +'</div></div>'
@@ -196,13 +196,13 @@ document.querySelectorAll("article.card").forEach(initCardPreview);
 /* ---- Chat helper bot (rule-based quick answers, no backend, not a live agent) ---- */
 (function(){
   if(!document.body||document.getElementById("chatbotBtn"))return;
-  var WA="https://wa.me/13433085940";
+  var WA="https://wa.me/923427308233";
   var ANSWERS={
     trial:"Yes, try AtlasStream free for 24 hours, no card needed. Tap Request a 24-Hour Free Trial, or message us on WhatsApp and we will set it up.",
     pricing:"Basic \u00a319 for 1 month. Standard \u00a349 for 6 months, our most popular. Premium \u00a369 for 1 year, with 2 months free. Ultimate \u00a389 for 1 year. Every plan has live TV, movies and series in HD, 4K and 8K where available.",
     setup:"Pick a plan on WhatsApp and we send your login within minutes. Open it in your IPTV player on Firestick, Smart TV, phone or computer. Setup help is free on WhatsApp.",
     devices:"Firestick, Samsung and LG Smart TVs, Android TV and boxes, phones, tablets, iPhone, iPad, Windows, Mac and MAG, with a suitable IPTV player.",
-    contact:"WhatsApp +1 343 308 5940 or email atlasstream74@gmail.com. Tell us your country and device."
+    contact:"WhatsApp +92 342 7308233 or email atlasstream74@gmail.com. Tell us your country and device."
   };
   var CHIPS=[["trial","Free trial"],["pricing","Pricing"],["setup","How to set up"],["devices","Which devices"],["contact","Contact us"]];
   var ROBOT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1" fill="currentColor" stroke="none"/><circle cx="9.5" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16.5h5"/></svg>';

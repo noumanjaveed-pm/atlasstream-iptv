@@ -4,7 +4,7 @@ Brand: **AtlasStream**
 Slogan: **"Every match. Every movie. One atlas of TV."**
 Homepage title: **IPTV UK, Ireland & NZ — Live TV, Sport & 4K | AtlasStream**
 Live domain: https://atlasstream.vercel.app
-WhatsApp: +1 343 308 5940 (https://wa.me/13433085940)
+WhatsApp: +92 342 7308233 (https://wa.me/923427308233)
 Email: noumanjan5257@gmail.com
 
 ## Important — domain claimability NOT proven

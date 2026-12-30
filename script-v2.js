@@ -1,4 +1,4 @@
-const CONFIG={brand:"AtlasStream",whatsappNumber:"13433085940",email:"noumanjan5257@gmail.com"};
+const CONFIG={brand:"AtlasStream",whatsappNumber:"923427308233",email:"noumanjan5257@gmail.com"};
 document.getElementById("year").textContent=new Date().getFullYear();
 const header=document.querySelector(".site-header");
 addEventListener("scroll",()=>{header.classList.toggle("solid",scrollY>40);document.getElementById("toTop").classList.toggle("show",scrollY>600)},{passive:true});
@@ -47,7 +47,7 @@ if(rotator){
   }
   function show(i){
     const live=prune();
-    if(!live.length){rotator.innerHTML='<article class="event-slide active"><span class="event-comp">AtlasStream</span><h3>More events coming soon</h3><p class="event-meta">New fixtures and premieres are added regularly. Message us on WhatsApp and we will keep you posted.</p><p class="event-countdown"><a class="btn btn-whatsapp btn-small" href="https://wa.me/13433085940?text=Hi%20AtlasStream%2C%20keep%20me%20posted%20on%20upcoming%20events.">WhatsApp us</a></p></article>';return;}
+    if(!live.length){rotator.innerHTML='<article class="event-slide active"><span class="event-comp">AtlasStream</span><h3>More events coming soon</h3><p class="event-meta">New fixtures and premieres are added regularly. Message us on WhatsApp and we will keep you posted.</p><p class="event-countdown"><a class="btn btn-whatsapp btn-small" href="https://wa.me/923427308233?text=Hi%20AtlasStream%2C%20keep%20me%20posted%20on%20upcoming%20events.">WhatsApp us</a></p></article>';return;}
     live.forEach((sl,idx)=>sl.classList.toggle("active",idx===i%live.length));
     current=i%live.length;
   }
